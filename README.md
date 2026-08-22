@@ -6,7 +6,7 @@ Connect to your servers in pure color. No more boring black-and-white SSH.
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)](https://www.python.org/)
 [![Rich](https://img.shields.io/badge/Powered%20by-Rich-ff69b4)](https://github.com/Textualize/rich)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/Lideso-tech/ChromaSSH?tab=MIT-1-ov-file)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/Lideso-tech/ChromaSSH)
 [![GitHub stars](https://img.shields.io/github/stars/Lideso-tech/ChromaSSH?style=social)](https://github.com/Lideso-tech/ChromaSSH/stargazers)
 
