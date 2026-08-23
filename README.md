@@ -1,12 +1,13 @@
-# 🌈 ChromaSSH
+[# 🌈 ChromaSSH
 
 **A stylish terminal SSH client with animated chroma effects.**
 
-Connect to your servers in pure color. No more boring black-and-white SSH.
+Connect to your servers in pure color. No more boring black-and-white SSH.  
+Supports **multiple connection profiles** so you only need one file.
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)](https://www.python.org/)
 [![Rich](https://img.shields.io/badge/Powered%20by-Rich-ff69b4)](https://github.com/Textualize/rich)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/Lideso-tech/ChromaSSH?tab=MIT-1-ov-file)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/Lideso-tech/ChromaSSH)
 [![GitHub stars](https://img.shields.io/github/stars/Lideso-tech/ChromaSSH?style=social)](https://github.com/Lideso-tech/ChromaSSH/stargazers)
 
@@ -16,8 +17,9 @@ Connect to your servers in pure color. No more boring black-and-white SSH.
 
 - 🔥 **Ultra-smooth chroma banner** – wave + diagonal + pulse rainbow animation
 - 🎨 Neon cyber color palette
+- 📁 **Multiple connection profiles** – choose from a list instead of editing the file every time
 - 🔑 Support for private key **and** password authentication
-- ⚙️ Configurable defaults (host, user, port, key)
+- ⚙️ Easy configuration at the top of the script
 - 💻 Works on **Windows**, **macOS** and **Linux**
 - 🪶 Extremely lightweight (only depends on `rich`)
 
@@ -46,7 +48,7 @@ Connect to your servers in pure color. No more boring black-and-white SSH.
 #### 1. Clone the repository
 
 ```bash
-git clone https://github.com/lideso-tech/ChromaSSH.git
+git clone https://github.com/Lideso-tech/ChromaSSH.git
 cd ChromaSSH
 ```
 
@@ -68,27 +70,45 @@ pip install rich
 python chromassh.py
 ```
 
-You will be asked for:
-- Host / IP
-- Username
-- Port (default 22)
-- Private key path (optional)
+You will see a nice table of your saved connections and can select one or create a custom connection on the fly.
 
 ---
 
-### ⚙️ Hardcode your defaults (optional)
+### ⚙️ Configure your profiles
 
-Open `chromassh.py` and edit the configuration section at the top:
+Open `chromassh.py` and edit the `PROFILES` dictionary at the top:
 
 ```python
-HOST = "192.168.1.100"                          # your server
-USER = "root"                                   # or any user
-PORT = "22"
-PRIVATE_KEY = r"C:\Users\YourName\.ssh\id_rsa"  # Windows example
-# PRIVATE_KEY = "/home/yourname/.ssh/id_rsa"    # Linux / macOS example
+PROFILES = {
+    "1": {
+        "name": "Production Server",
+        "host": "192.168.1.100",
+        "user": "root",
+        "port": "22",
+        "key": r"C:\Users\YourName\.ssh\id_ed25519",   # Windows
+        # "key": "/home/yourname/.ssh/id_ed25519",    # Linux / macOS
+    },
+    "2": {
+        "name": "Dev / Staging",
+        "host": "dev.example.com",
+        "user": "deploy",
+        "port": "22",
+        "key": "",
+    },
+    "3": {
+        "name": "Home Lab",
+        "host": "10.0.0.50",
+        "user": "admin",
+        "port": "2222",
+        "key": "",
+    },
+    # Add more profiles here...
+}
 ```
 
-Leave any field empty (`""`) if you want to be prompted every time.
+- Leave `"key": ""` if you want password authentication.
+- You can add as many profiles as you like.
+- Choose `c` at runtime for a one-time custom connection.
 
 ---
 
@@ -105,8 +125,6 @@ C:\Users\YourName\.ssh\id_ed25519
 ~/.ssh/id_rsa
 ~/.ssh/id_ed25519
 ```
-
-If you leave the key path empty, SSH will fall back to password authentication.
 
 ---
 
@@ -127,6 +145,8 @@ Settings → Apps → Optional features → OpenSSH Client
 Most SSH tools are functional but boring.  
 ChromaSSH turns the connection moment into a small visual experience — perfect for demos, content creation, or just feeling cool every time you log into a server.
 
+One file. Multiple servers. Maximum style.
+
 ---
 
 ### 📄 License
@@ -143,3 +163,4 @@ It really helps.
 ---
 
 Made with 💜 and a lot of neon.
+](https://github.com/Lideso-tech/ChromaSSH?tab=MIT-1-ov-file)
