@@ -1,9 +1,9 @@
-[# 🌈 ChromaSSH
+# 🌈 ChromaSSH
 
 **A stylish terminal SSH client with animated chroma effects.**
 
-Connect to your servers in pure color. No more boring black-and-white SSH.  
-Supports **multiple connection profiles** so you only need one file.
+Connect to your servers in pure color.  
+One file. Multiple profiles. Maximum style.
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)](https://www.python.org/)
 [![Rich](https://img.shields.io/badge/Powered%20by-Rich-ff69b4)](https://github.com/Textualize/rich)
@@ -13,21 +13,23 @@ Supports **multiple connection profiles** so you only need one file.
 
 ---
 
-### ✨ Features
+<br>
 
-- 🔥 **Ultra-smooth chroma banner** – wave + diagonal + pulse rainbow animation
-- 🎨 Neon cyber color palette
-- 📁 **Multiple connection profiles** – choose from a list instead of editing the file every time
-- 🔑 Support for private key **and** password authentication
-- ⚙️ Easy configuration at the top of the script
-- 💻 Works on **Windows**, **macOS** and **Linux**
-- 🪶 Extremely lightweight (only depends on `rich`)
+### ✨ Why ChromaSSH?
+
+Most SSH tools are functional but boring.  
+ChromaSSH turns the simple act of connecting into a small visual experience — smooth neon animations, clean UI, and zero clutter.
+
+Perfect for:
+- Daily server work
+- Demos & content creation
+- Feeling slightly cooler than everyone else
 
 ---
 
 ### 🎬 Preview
 
-```
+```text
    ██████╗██╗  ██╗██████╗  ██████╗ ███╗   ███╗ █████╗ 
   ██╔════╝██║  ██║██╔══██╗██╔═══██╗████╗ ████║██╔══██╗
   ██║     ███████║██████╔╝██║   ██║██╔████╔██║███████║
@@ -39,44 +41,67 @@ Supports **multiple connection profiles** so you only need one file.
                  ─  connect in color  ─
 ```
 
-*(The real version is fully animated with flowing neon colors)*
+> The real version is fully animated with flowing neon colors.
 
 ---
 
-### 🚀 Quick Start
+### 🚀 Features
 
-#### 1. Clone the repository
+| Feature                        | Description                                      |
+|--------------------------------|--------------------------------------------------|
+| **Chroma Banner**              | Smooth wave + diagonal + pulse rainbow animation |
+| **Multiple Profiles**          | Save as many servers as you want in one file     |
+| **Quick Selection Menu**       | Beautiful table to choose your connection        |
+| **Custom Connection**          | One-time connections without saving              |
+| **Private Key + Password**     | Full support for both authentication methods     |
+| **Cross Platform**             | Windows, macOS and Linux                         |
+| **Lightweight**                | Only depends on `rich`                           |
+
+---
+
+### 📦 Installation
 
 ```bash
 git clone https://github.com/Lideso-tech/ChromaSSH.git
 cd ChromaSSH
-```
-
-#### 2. Install dependency
-
-```bash
 pip install -r requirements.txt
 ```
 
-or simply:
+Or just:
 
 ```bash
 pip install rich
 ```
 
-#### 3. Run it
+---
+
+### ▶️ Usage
 
 ```bash
 python chromassh.py
 ```
 
-You will see a nice table of your saved connections and can select one or create a custom connection on the fly.
+You will see a clean table of your saved connections:
+
+```text
+┏━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━┓
+┃ #  ┃ Name               ┃ User   ┃ Host             ┃ Port ┃
+┡━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━┩
+│ 1  │ Production Server  │ root   │ 192.168.1.100    │ 22   │
+│ 2  │ Dev / Staging      │ deploy │ dev.example.com  │ 22   │
+│ 3  │ Home Lab           │ admin  │ 10.0.0.50        │ 2222 │
+│ c  │ Custom connection  │ —      │ —                │ —    │
+│ q  │ Quit               │ —      │ —                │ —    │
+└────┴────────────────────┴────────┴──────────────────┴──────┘
+```
+
+Just type the number and hit Enter.
 
 ---
 
-### ⚙️ Configure your profiles
+### ⚙️ Configuration
 
-Open `chromassh.py` and edit the `PROFILES` dictionary at the top:
+Open `chromassh.py` and edit the `PROFILES` section at the top:
 
 ```python
 PROFILES = {
@@ -93,7 +118,7 @@ PROFILES = {
         "host": "dev.example.com",
         "user": "deploy",
         "port": "22",
-        "key": "",
+        "key": "",          # empty = password authentication
     },
     "3": {
         "name": "Home Lab",
@@ -102,25 +127,26 @@ PROFILES = {
         "port": "2222",
         "key": "",
     },
-    # Add more profiles here...
+    # Add as many as you want...
 }
 ```
 
-- Leave `"key": ""` if you want password authentication.
-- You can add as many profiles as you like.
-- Choose `c` at runtime for a one-time custom connection.
+**Tips:**
+- Leave `"key": ""` if you want to use a password
+- Use raw strings (`r"..."`) for Windows paths
+- The numbers (`"1"`, `"2"`, ...) are what you type to select the profile
 
 ---
 
-### 🔐 Private Key Tips
+### 🔐 Private Key Paths
 
-**Windows:**
+**Windows**
 ```
 C:\Users\YourName\.ssh\id_rsa
 C:\Users\YourName\.ssh\id_ed25519
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
 ```
 ~/.ssh/id_rsa
 ~/.ssh/id_ed25519
@@ -128,39 +154,32 @@ C:\Users\YourName\.ssh\id_ed25519
 
 ---
 
-### 📦 Requirements
+### 📋 Requirements
 
-- Python 3.8+
-- [Rich](https://github.com/Textualize/rich)
-- OpenSSH client (`ssh` command available in your PATH)
+- Python **3.8+**
+- [`rich`](https://github.com/Textualize/rich)
+- OpenSSH client (`ssh` must be available in your PATH)
 
 **Windows users:**  
-Make sure OpenSSH Client is installed:  
-Settings → Apps → Optional features → OpenSSH Client
-
----
-
-### 🌟 Why ChromaSSH?
-
-Most SSH tools are functional but boring.  
-ChromaSSH turns the connection moment into a small visual experience — perfect for demos, content creation, or just feeling cool every time you log into a server.
-
-One file. Multiple servers. Maximum style.
+Install OpenSSH Client via:  
+`Settings → Apps → Optional features → OpenSSH Client`
 
 ---
 
 ### 📄 License
 
-MIT License – free to use, modify and distribute.
+This project is licensed under the **MIT License**.  
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
 ### ❤️ Support
 
-If you like this project, give it a ⭐ on GitHub!  
-It really helps.
+If you enjoy ChromaSSH, please consider giving it a ⭐ on GitHub.  
+It really helps the project grow.
 
 ---
 
-Made with 💜 and a lot of neon.
-](https://github.com/Lideso-tech/ChromaSSH?tab=MIT-1-ov-file)
+<div align="center">
+  Made with 💜 and a lot of neon
+</div>
